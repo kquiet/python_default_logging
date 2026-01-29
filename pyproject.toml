@@ -1,13 +1,13 @@
 [project]
 name = "default_logging"
-version = "0.5.0"
+version = "0.5.1"
 description = "A Python package that provides ready-to-use logging configuration with enhanced formatters, and automatic directory creation. Simplifies logging setup with sensible defaults while supporting custom configurations."
 authors = [
     {name = "kimberly", email = "45748394+kquiet@users.noreply.github.com"}
 ]
 license = {text = "MIT"}
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "pyyaml (>=6.0.2,<7.0.0)"
 ]
@@ -26,20 +26,19 @@ include = [
 requires-poetry = ">=2.0"
 
 [tool.poetry.group.test.dependencies]
-pytest = "~=8.0"
-pytest-cov = "~=6.2"
-opentelemetry-api = "~=1.35"
-opentelemetry-sdk = "~=1.35"
-opentelemetry-instrumentation = ">=0.56b0"
-opentelemetry-instrumentation-logging = ">=0.56b0"
+pytest = "~=9.0.2"
+pytest-cov = "~=7.0"
+opentelemetry-distro = ">=0.60b1"
+opentelemetry-instrumentation-logging = ">=0.60b1"
+
 
 [tool.poetry.requires-plugins]
-poethepoet = { version = "~=0.35", extras = ["poetry_plugin"]}
+poethepoet = { version = "~=0.40", extras = ["poetry_plugin"]}
 
 [tool.poe.tasks.test-otel]
 interpreter = ["bash", "powershell"]
 shell = """
-opentelemetry-instrument python app.py
+opentelemetry-instrument --traces_exporter=console --metrics_exporter=none --logs_exporter=none python app.py
 """
 
 [tool.poe.tasks.test]

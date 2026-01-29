@@ -62,8 +62,12 @@ Custom formatters in [`default_logging/millisecond_formatter.py`](https://github
 
 ## OpenTelemetry Integration
 
-The package is compatible with OpenTelemetry. Check example usage [here](https://github.com/kquiet/python_default_logging/blob/main/app.py), and then execute `opentelemetry-instrument python app.py` with formatter `simple_with_trace_context` to see logs that contain trace and span IDs.
+The package is compatible with OpenTelemetry.
 
+Check example usage [here](https://github.com/kquiet/python_default_logging/blob/main/app.py), and then execute `opentelemetry-instrument --traces_exporter=console --metrics_exporter=none --logs_exporter=none python app.py` with formatter configured to `simple_with_trace_context` to see logs that contain trace IDs and span IDs.
+```sh
+2026-01-01T00:00:00.389Z INFO [__main__] [app.py:15] [trace_id=2435d597af884b3104d8ca18a310913d span_id=ffc6c2f74d71a441 trace_sampled=True] - Hello with OpenTelemetry trace context!
+```
 
 ## License
 

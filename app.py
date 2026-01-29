@@ -2,16 +2,9 @@
 from default_logging import configure_logging
 configure_logging()
 
-# OpenTelemetry imports
-from opentelemetry import trace
-from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import SimpleSpanProcessor, ConsoleSpanExporter
-
 # Set up OpenTelemetry tracing
-trace.set_tracer_provider(TracerProvider())
+from opentelemetry import trace
 tracer = trace.get_tracer(__name__)
-span_processor = SimpleSpanProcessor(ConsoleSpanExporter())
-trace.get_tracer_provider().add_span_processor(span_processor)
 
 # Set up logger
 import logging
