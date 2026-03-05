@@ -10,6 +10,12 @@ A Python package that provides ready-to-use logging configuration with enhanced 
 - **Rotating file handler** and console logging out-of-the-box.
 - **Automatic log directory creation** for file handlers.
 
+## Installation
+
+```sh
+pip install default_logging
+```
+
 ## Usage
 
 1. **Import and configure logging:**
@@ -24,6 +30,14 @@ configure_logging()
 
 ```python
 configure_logging(config_path="path/to/your_logging_config.yaml")
+```
+
+3. **(Optional) Load the default config dict without applying it:**
+
+```python
+from default_logging.logging_config import get_default_logging_config
+
+config = get_default_logging_config()
 ```
 
 ## Example
@@ -47,18 +61,28 @@ The default configuration is defined in [`default_logging/logging_config.yaml`](
 - **Handlers:**  
   - `console`: Logs to stdout.
   - `rotating_file`: Logs to `logs/app.log` with rotation.
+- **Loggers:**  
+  - `uvicorn`: Level `INFO`, uses both console and file handlers (no propagation).
 - **Root logger:**  
   - Level: `DEBUG`
   - Handlers: both console and file.
 
 You can customize the YAML config or provide your own.
 
-## MillisecondFormatter
+## Formatters
 
 Custom formatters in [`default_logging/millisecond_formatter.py`](https://github.com/kquiet/python_default_logging/blob/main/default_logging/millisecond_formatter.py) provide:
 
 - `%f` for milliseconds
 - `%z` for timezone offset (`+HH:MM`, `-HH:MM`, or `Z` for UTC)
+
+### MillisecondFormatter
+
+Uses the **local timezone** and supports custom `datefmt` strings with `%f` (milliseconds) and `%z` (timezone offset) placeholders.
+
+### UtcTimezoneFormatter
+
+Subclass of `MillisecondFormatter` that always outputs timestamps in **UTC** with a `Z` suffix. This is the formatter used by the default configuration.
 
 ## OpenTelemetry Integration
 
